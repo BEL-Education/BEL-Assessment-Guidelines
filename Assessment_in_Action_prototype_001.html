@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Assessment in Action | BEL Assessment Hub</title>
+
+<meta name="description"
+content="Real courses. Real assessment. Practical insights. Explore assessment approaches from academics in UQ's Faculty of Business, Economics and Law.">
+
+<!-- BEL Assessment Hub fonts -->
+
+<link
+href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Work+Sans:wght@400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+/* =====================================
+   UQ BEL COLOURS
+===================================== */
+
+:root {
+
+  --uq-purple: #51247A;
+  --uq-gold: #FDB71A;
+
+  --uq-ink: #1A1A1A;
+  --uq-stone: #6A6A6A;
+
+  --uq-cloud: #F5F3F7;
+  --uq-white: #FFFFFF;
+
+  --bel-divider: #E5E1EC;
+
+  --bel-hover: #3E1C5C;
+
+  --hero-bg: linear-gradient(
+    135deg,
+    #51247A,
+    #3E1C5C
+  );
+
+  --panel-shadow:
+    0 4px 18px rgba(81,36,122,0.10);
+
+}
+
+/* =====================================
+   GENERAL STYLING
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+
+  margin: 0;
+
+  font-family:
+    "Work Sans",
+    Arial,
+    sans-serif;
+
+  color: var(--uq-ink);
+
+  background: #FAFAFC;
+
+  line-height: 1.65;
+
+}
+
+.container {
+
+  max-width: 1120px;
+
+  margin: auto;
+
+  padding: 0 24px;
+
+}
+
+h1,
+h2 {
+
+  font-family:
+    "Crimson Pro",
+    Georgia,
+    serif;
+
+}
+
+h2 {
+
+  color: var(--uq-purple);
+
+  font-size: 32px;
+
+  margin-bottom: 12px;
+
+}
+
+h3 {
+
+  color: var(--uq-purple);
+
+}
+
+a {
+
+  color: var(--uq-purple);
+
+}
+
+button {
+
+  font-family: inherit;
+
+  cursor: pointer;
+
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+
+  outline: 3px solid var(--uq-gold);
+
+  outline-offset: 3px;
+
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.site-header {
+
+  background: white;
+
+  border-bottom:
+    1px solid var(--bel-divider);
+
+}
+
+.header-inner {
+
+  max-width: 1200px;
+
+  margin: auto;
+
+  padding: 20px 24px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 20px;
+
+}
+
+.site-title {
+
+  font-weight: 700;
+
+  color: var(--uq-purple);
+
+  font-size: 19px;
+
+}
+
+.site-subtitle {
+
+  font-size: 13px;
+
+  color: var(--uq-stone);
+
+}
+
+.header-link {
+
+  text-decoration: none;
+
+  font-weight: 600;
+
+}
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
+.navigation {
+
+  background: white;
+
+  border-bottom:
+    1px solid var(--bel-divider);
+
+}
+
+.navigation-inner {
+
+  display: flex;
+
+  gap: 30px;
+
+  padding-top: 14px;
+
+  padding-bottom: 14px;
+
+}
+
+.navigation a {
+
+  text-decoration: none;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+}
+
+.navigation a.active {
+
+  color: var(--uq-purple);
+
+  border-bottom:
+    3px solid var(--uq-gold);
+
+  padding-bottom: 10px;
+
+}
+
+/* =====================================
+   HERO
+===================================== */
+
+.hero {
+
+  background: var(--hero-bg);
+
+  color: white;
+
+  padding: 65px 0;
+
+}
+
+.hero-label {
+
+  color: var(--uq-gold);
+
+  font-weight: 700;
+
+  font-size: 13px;
+
+  letter-spacing: 1.5px;
+
+}
+
+.hero h1 {
+
+  font-size: clamp(40px, 6vw, 60px);
+
+  margin: 10px 0;
+
+  line-height: 1.1;
+
+}
+
+.hero-tagline {
+
+  font-size: 21px;
+
+  font-weight: 600;
+
+}
+
+.hero-description {
+
+  max-width: 750px;
+
+  margin-top: 20px;
+
+}
+
+/* =====================================
+   CONTENT SECTIONS
+===================================== */
+
+.section {
+
+  padding: 55px 0;
+
+  border-bottom:
+    1px solid var(--bel-divider);
+
+}
+
+.section-intro {
+
+  max-width: 800px;
+
+  margin-bottom: 25px;
+
+}
+
+/* =====================================
+   FEATURED VIDEO
+===================================== */
+
+.featured-card {
+
+  background: white;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  box-shadow: var(--panel-shadow);
+
+  border:
+    1px solid var(--bel-divider);
+
+}
+
+.featured-video {
+
+  width: 100%;
+
+  aspect-ratio: 16 / 9;
+
+  background: #241337;
+
+}
+
+.featured-video video {
+
+  width: 100%;
+
+  height: 100%;
+
+  display: block;
+
+}
+
+.featured-details {
+
+  padding: 28px;
+
+}
+
+.video-label {
+
+  display: inline-block;
+
+  background: var(--uq-cloud);
+
+  color: var(--uq-purple);
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  padding: 6px 12px;
+
+  border-radius: 4px;
+
+}
+
+.featured-details h3 {
+
+  font-family: "Crimson Pro", serif;
+
+  font-size: 28px;
+
+  margin: 12px 0;
+
+}
+
+/* =====================================
+   FIVE QUESTIONS
+===================================== */
+
+.question-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+
+}
+
+.question-card {
+
+  background: white;
+
+  border:
+    1px solid var(--bel-divider);
+
+  border-radius: 8px;
+
+  padding: 24px;
+
+}
+
+.question-number {
+
+  color: var(--uq-purple);
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+}
+
+.question-card h3 {
+
+  margin: 10px 0;
+
+}
+
+.question-card p {
+
+  margin: 0;
+
+}
+
+/* =====================================
+   VIDEO LIBRARY
+===================================== */
+
+.library-controls {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 18px;
+
+  margin: 25px 0;
+
+}
+
+.library-controls label {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+}
+
+.library-controls input,
+.library-controls select {
+
+  padding: 12px;
+
+  border:
+    1px solid #BBBBBB;
+
+  border-radius: 5px;
+
+  font-family: inherit;
+
+  min-width: 230px;
+
+}
+
+.video-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 22px;
+
+}
+
+.video-card {
+
+  background: white;
+
+  border:
+    1px solid var(--bel-divider);
+
+  border-radius: 9px;
+
+  overflow: hidden;
+
+  box-shadow: var(--panel-shadow);
+
+  display: flex;
+
+  flex-direction: column;
+
+}
+
+.video-thumbnail {
+
+  aspect-ratio: 16 / 9;
+
+  background:
+    linear-gradient(
+      135deg,
+      #51247A,
+      #28113F
+    );
+
+  color: white;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 20px;
+
+  font-family:
+    "Crimson Pro",
+    serif;
+
+  font-size: 24px;
+
+}
+
+.video-card-content {
+
+  padding: 22px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  flex: 1;
+
+}
+
+.video-card-content h3 {
+
+  margin: 12px 0;
+
+}
+
+.video-card-content p {
+
+  font-size: 14px;
+
+}
+
+.watch-button {
+
+  background: var(--uq-purple);
+
+  color: white;
+
+  border: none;
+
+  border-radius: 5px;
+
+  padding: 12px 18px;
+
+  font-weight: 600;
+
+  margin-top: auto;
+
+  align-self: flex-start;
+
+}
+
+.watch-button:hover {
+
+  background: var(--bel-hover);
+
+}
+
+.watch-button:disabled {
+
+  background: #777777;
+
+  cursor: not-allowed;
+
+}
+
+/* =====================================
+   PRACTICAL INSIGHTS
+===================================== */
+
+.insights {
+
+  background: var(--uq-cloud);
+
+  border-left:
+    5px solid var(--uq-gold);
+
+  padding: 30px;
+
+  border-radius: 6px;
+
+}
+
+.insights li {
+
+  margin-bottom: 10px;
+
+}
+
+/* =====================================
+   VIDEO POP-UP
+===================================== */
+
+.video-dialog {
+
+  width: min(900px, 95vw);
+
+  max-height: 90vh;
+
+  border: none;
+
+  border-radius: 10px;
+
+  padding: 0;
+
+  overflow: auto;
+
+}
+
+.video-dialog::backdrop {
+
+  background:
+    rgba(0,0,0,0.75);
+
+}
+
+.dialog-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 18px 24px;
+
+  gap: 15px;
+
+}
+
+.dialog-header h2 {
+
+  font-size: 24px;
+
+  margin: 0;
+
+}
+
+.close-button {
+
+  background: white;
+
+  border:
+    1px solid #AAAAAA;
+
+  border-radius: 5px;
+
+  padding: 8px 12px;
+
+}
+
+.dialog-video {
+
+  background: #241337;
+
+  aspect-ratio: 16 / 9;
+
+}
+
+.dialog-video video {
+
+  width: 100%;
+
+  height: 100%;
+
+  display: block;
+
+}
+
+.dialog-description {
+
+  padding: 20px 24px;
+
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer {
+
+  background: var(--uq-purple);
+
+  color: white;
+
+  padding: 30px 0;
+
+}
+
+.footer a {
+
+  color: white;
+
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media(max-width:900px) {
+
+  .video-grid {
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+  }
+
+}
+
+@media(max-width:700px) {
+
+  .video-grid,
+  .question-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .header-inner {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+  }
+
+  .navigation-inner {
+
+    flex-wrap: wrap;
+
+  }
+
+  .hero {
+
+    padding: 45px 0;
+
+  }
+
+  .section {
+
+    padding: 35px 0;
+
+  }
+
+  .library-controls label,
+  .library-controls input,
+  .library-controls select {
+
+    width: 100%;
+
+    min-width: 0;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header class="site-header">
+
+  <div class="header-inner">
+
+    <div>
+
+      <div class="site-title">
+        Faculty of Business, Economics and Law
+      </div>
+
+      <div class="site-subtitle">
+        BEL Assessment Hub
+      </div>
+
+    </div>
+
+    <a
+      class="header-link"
+      href="https://www.uq.edu.au/">
+
+      The University of Queensland
+
+    </a>
+
+  </div>
+
+</header>
+
+
+<!-- =====================================
+     NAVIGATION
+===================================== -->
+
+<nav class="navigation" aria-label="Main navigation">
+
+  <div class="container navigation-inner">
+
+    <a href="index.html">
+      Assessment Hub
+    </a>
+
+    <a
+      href="assessment_in_action.html"
+      class="active"
+      aria-current="page">
+
+      Assessment in Action
+
+    </a>
+
+  </div>
+
+</nav>
+
+
+<!-- =====================================
+     HERO
+===================================== -->
+
+<section class="hero">
+
+  <div class="container">
+
+    <div class="hero-label">
+      BEL ASSESSMENT HUB
+    </div>
+
+    <h1>
+      Assessment in Action
+    </h1>
+
+    <div class="hero-tagline">
+      Real courses. Real assessment. Practical insights.
+    </div>
+
+    <p class="hero-description">
+
+      Discover how BEL academics are designing
+      assessment in their courses.
+
+      Through short videos, colleagues share
+      their approaches, design decisions and
+      practical insights to inspire assessment
+      practice across the Faculty.
+
+    </p>
+
+  </div>
+
+</section>
+
+
+<main class="container">
+
+
+<!-- =====================================
+     FEATURED VIDEO
+===================================== -->
+
+<section class="section">
+
+  <h2>
+    Featured assessment
+  </h2>
+
+  <p class="section-intro">
+
+    Explore the thinking behind an assessment
+    approach used in a BEL course.
+
+  </p>
+
+  <article class="featured-card">
+
+    <div class="featured-video">
+
+      <!--
+      =====================================
+      FEATURED MP4 VIDEO
+
+      File:
+      videos/TEST-001.mp4
+      =====================================
+      -->
+
+      <video
+        controls
+        preload="metadata"
+        playsinline>
+
+        <source
+          src="videos/TEST-001.mp4"
+          type="video/mp4">
+
+        Your browser does not support HTML5 video.
+
+      </video>
+
+    </div>
+
+
+    <div class="featured-details">
+
+      <span class="video-label">
+        ASSESSMENT IN ACTION
+      </span>
+
+      <h3>
+        TEST-001: Assessment in Action
+      </h3>
+
+      <p>
+        <strong>Academic:</strong>
+        [Academic name]
+      </p>
+
+      <p>
+        <strong>Course:</strong>
+        [Course code and title]
+      </p>
+
+      <p>
+
+        This featured video demonstrates an
+        assessment approach used in a BEL course.
+
+        Replace this text with a short description
+        of the assessment and its intended
+        learning benefits.
+
+      </p>
+
+    </div>
+
+  </article>
+
+</section>
+
+
+<!-- =====================================
+     FIVE QUESTIONS
+===================================== -->
+
+<section class="section">
+
+  <h2>
+    Inside the assessment
+  </h2>
+
+  <p class="section-intro">
+
+    Each Assessment in Action video explores
+    five questions about assessment design,
+    implementation and experience.
+
+  </p>
+
+
+  <div class="question-grid">
+
+
+    <article class="question-card">
+
+      <span class="question-number">
+        01 · THE CONTEXT
+      </span>
+
+      <h3>
+        What is the assessment?
+      </h3>
+
+      <p>
+        Discover what students do and
+        how the assessment works.
+      </p>
+
+    </article>
+
+
+    <article class="question-card">
+
+      <span class="question-number">
+        02 · THE RATIONALE
+      </span>
+
+      <h3>
+        Why this approach?
+      </h3>
+
+      <p>
+        Explore the thinking behind
+        the assessment design.
+      </p>
+
+    </article>
+
+
+    <article class="question-card">
+
+      <span class="question-number">
+        03 · THE DESIGN
+      </span>
+
+      <h3>
+        How does it support learning?
+      </h3>
+
+      <p>
+        Understand how the assessment
+        supports intended learning outcomes.
+      </p>
+
+    </article>
+
+
+    <article class="question-card">
+
+      <span class="question-number">
+        04 · THE EXPERIENCE
+      </span>
+
+      <h3>
+        What has been learned?
+      </h3>
+
+      <p>
+        Hear about successes, challenges
+        and lessons from implementation.
+      </p>
+
+    </article>
+
+
+    <article class="question-card">
+
+      <span class="question-number">
+        05 · THE ADVICE
+      </span>
+
+      <h3>
+        What could others try?
+      </h3>
+
+      <p>
+        Consider practical suggestions
+        for adapting the approach.
+      </p>
+
+    </article>
+
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     VIDEO LIBRARY
+===================================== -->
+
+<section class="section">
+
+  <h2>
+    Video library
+  </h2>
+
+  <p class="section-intro">
+
+    Explore real examples of assessment
+    practice from across BEL.
+
+    Search by academic, course or assessment
+    approach, or filter videos by theme.
+
+  </p>
+
+
+  <!-- SEARCH AND FILTER -->
+
+  <div class="library-controls">
+
+    <label for="video-search">
+
+      Search videos
+
+      <input
+        id="video-search"
+        type="search"
+        placeholder="Search videos">
+
+    </label>
+
+
+    <label for="video-filter">
+
+      Assessment theme
+
+      <select id="video-filter">
+
+        <option value="all">
+          All themes
+        </option>
+
+        <option value="Authentic assessment">
+          Authentic assessment
+        </option>
+
+        <option value="Secure assessment">
+          Secure assessment
+        </option>
+
+        <option value="Inclusive assessment">
+          Inclusive assessment
+        </option>
+
+        <option value="AI and assessment">
+          AI and assessment
+        </option>
+
+        <option value="Feedback and learning">
+          Feedback and learning
+        </option>
+
+      </select>
+
+    </label>
+
+  </div>
+
+
+  <p
+    id="video-count"
+    aria-live="polite">
+  </p>
+
+
+  <!-- VIDEO CARDS APPEAR HERE -->
+
+  <div
+    id="video-library"
+    class="video-grid">
+  </div>
+
+
+  <p
+    id="no-results"
+    hidden>
+
+    No videos match your search.
+
+  </p>
+
+</section>
+
+
+<!-- =====================================
+     PRACTICAL INSIGHTS
+===================================== -->
+
+<section class="section">
+
+  <div class="insights">
+
+    <h2>
+      Ideas for your teaching
+    </h2>
+
+    <p>
+
+      Every assessment context is different.
+
+      Consider how the approaches shared
+      in these videos might inform your
+      own assessment practice.
+
+    </p>
+
+    <ul>
+
+      <li>
+        Explore assessment approaches that
+        align with your course learning outcomes.
+      </li>
+
+      <li>
+        Consider how assessment can support
+        authentic, inclusive and secure learning.
+      </li>
+
+      <li>
+        Identify design features that could
+        be adapted to your own teaching context.
+      </li>
+
+    </ul>
+
+  </div>
+
+</section>
+
+
+</main>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer class="footer">
+
+  <div class="container">
+
+    <p>
+      BEL Assessment Hub
+    </p>
+
+    <p>
+      The University of Queensland
+    </p>
+
+    <a href="index.html">
+      Return to Assessment Hub
+    </a>
+
+  </div>
+
+</footer>
+
+
+<!-- =====================================
+     VIDEO POP-UP PLAYER
+===================================== -->
+
+<dialog
+  id="video-dialog"
+  class="video-dialog"
+  aria-labelledby="dialog-title">
+
+  <div class="dialog-header">
+
+    <h2 id="dialog-title">
+      Assessment in Action
+    </h2>
+
+    <button
+      id="close-video"
+      class="close-button"
+      type="button">
+
+      Close ✕
+
+    </button>
+
+  </div>
+
+
+  <div
+    id="dialog-video"
+    class="dialog-video">
+  </div>
+
+
+  <div
+    id="dialog-description"
+    class="dialog-description">
+  </div>
+
+</dialog>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+/*
+=====================================
+VIDEO LIBRARY DATA
+
+ADD NEW VIDEOS HERE.
+
+Each video needs:
+
+title
+academic
+course
+theme
+description
+videoFile
+
+The videoFile property points
+to the MP4 file.
+
+Example:
+
+videoFile: "videos/TEST-001.mp4"
+
+=====================================
+*/
+
+const videos = [
+
+  {
+
+    title:
+      "TEST-001: Assessment in Action",
+
+    academic:
+      "[Academic name]",
+
+    course:
+      "[Course code]",
+
+    theme:
+      "Authentic assessment",
+
+    description:
+      "An example of assessment practice in a BEL course.",
+
+    videoFile:
+      "videos/TEST-001.mp4"
+
+  }
+
+  /*
+  =====================================
+  ADD MORE VIDEOS BELOW
+
+  Remove this comment and add a comma
+  after the previous video entry.
+
+  Example:
+
+  ,
+
+  {
+    title: "Secure Assessment in Law",
+
+    academic: "Academic Name",
+
+    course: "LAWSXXXX",
+
+    theme: "Secure assessment",
+
+    description:
+      "An example of secure assessment.",
+
+    videoFile:
+      "videos/TEST-002.mp4"
+  }
+
+  =====================================
+  */
+
+];
+
+
+/*
+=====================================
+GET PAGE ELEMENTS
+=====================================
+*/
+
+const library =
+  document.getElementById("video-library");
+
+const search =
+  document.getElementById("video-search");
+
+const filter =
+  document.getElementById("video-filter");
+
+const dialog =
+  document.getElementById("video-dialog");
+
+
+/*
+=====================================
+CREATE ELEMENT
+=====================================
+*/
+
+function createElement(
+  tag,
+  className,
+  text
+) {
+
+  const element =
+    document.createElement(tag);
+
+  if (className) {
+
+    element.className = className;
+
+  }
+
+  if (text !== undefined) {
+
+    element.textContent = text;
+
+  }
+
+  return element;
+
+}
+
+
+/*
+=====================================
+DISPLAY VIDEO LIBRARY
+=====================================
+*/
+
+function renderLibrary() {
+
+  const query =
+    search.value.trim().toLowerCase();
+
+  const selectedTheme =
+    filter.value;
+
+
+  const matchingVideos =
+    videos.filter(video => {
+
+      const matchesTheme =
+
+        selectedTheme === "all" ||
+
+        video.theme === selectedTheme;
+
+
+      const searchableText = [
+
+        video.title,
+
+        video.academic,
+
+        video.course,
+
+        video.theme,
+
+        video.description
+
+      ].join(" ").toLowerCase();
+
+
+      const matchesSearch =
+        searchableText.includes(query);
+
+
+      return matchesTheme && matchesSearch;
+
+    });
+
+
+  library.replaceChildren();
+
+
+  matchingVideos.forEach(video => {
+
+
+    /* Create card */
+
+    const card =
+      createElement(
+        "article",
+        "video-card"
+      );
+
+
+    /* Thumbnail */
+
+    const thumbnail =
+      createElement(
+        "div",
+        "video-thumbnail",
+        video.theme
+      );
+
+
+    /* Card content */
+
+    const content =
+      createElement(
+        "div",
+        "video-card-content"
+      );
+
+
+    /* Theme label */
+
+    const label =
+      createElement(
+        "span",
+        "video-label",
+        video.theme
+      );
+
+
+    /* Video title */
+
+    const title =
+      createElement(
+        "h3",
+        "",
+        video.title
+      );
+
+
+    /* Academic and course */
+
+    const academic =
+      createElement(
+        "p",
+        "",
+        video.academic +
+        " · " +
+        video.course
+      );
+
+
+    /* Description */
+
+    const description =
+      createElement(
+        "p",
+        "",
+        video.description
+      );
+
+
+    /* Watch button */
+
+    const button =
+      createElement(
+        "button",
+        "watch-button",
+        video.videoFile
+          ? "Watch video"
+          : "Coming soon"
+      );
+
+
+    button.type = "button";
+
+    button.disabled = !video.videoFile;
+
+
+    if (video.videoFile) {
+
+      button.addEventListener(
+        "click",
+        () => openVideo(video)
+      );
+
+    }
+
+
+    /* Assemble card */
+
+    content.append(
+      label,
+      title,
+      academic,
+      description,
+      button
+    );
+
+
+    card.append(
+      thumbnail,
+      content
+    );
+
+
+    library.append(card);
+
+  });
+
+
+  /* Update video count */
+
+  document.getElementById(
+    "video-count"
+  ).textContent =
+
+    matchingVideos.length +
+    " video" +
+    (matchingVideos.length === 1 ? "" : "s") +
+    " shown";
+
+
+  /* Show no-results message */
+
+  document.getElementById(
+    "no-results"
+  ).hidden = matchingVideos.length !== 0;
+
+}
+
+
+/*
+=====================================
+OPEN MP4 VIDEO
+=====================================
+*/
+
+function openVideo(video) {
+
+  document.getElementById(
+    "dialog-title"
+  ).textContent = video.title;
+
+
+  /* Create HTML5 video player */
+
+  const player =
+    document.createElement("video");
+
+
+  player.controls = true;
+
+  player.autoplay = true;
+
+  player.playsInline = true;
+
+  player.preload = "metadata";
+
+
+  /* Create MP4 source */
+
+  const source =
+    document.createElement("source");
+
+
+  source.src = video.videoFile;
+
+  source.type = "video/mp4";
+
+
+  player.appendChild(source);
+
+
+  /* Insert video into dialog */
+
+  document.getElementById(
+    "dialog-video"
+  ).replaceChildren(player);
+
+
+  /* Display video information */
+
+  document.getElementById(
+    "dialog-description"
+  ).textContent =
+
+    video.academic +
+    " · " +
+    video.course +
+    " | " +
+    video.description;
+
+
+  /* Open player */
+
+  dialog.showModal();
+
+}
+
+
+/*
+=====================================
+CLOSE VIDEO
+=====================================
+*/
+
+function closeVideo() {
+
+  dialog.close();
+
+  document.getElementById(
+    "dialog-video"
+  ).replaceChildren();
+
+}
+
+
+/*
+=====================================
+EVENT LISTENERS
+=====================================
+*/
+
+document.getElementById(
+  "close-video"
+).addEventListener(
+  "click",
+  closeVideo
+);
+
+
+/* Stop video when dialog closes */
+
+dialog.addEventListener(
+  "close",
+  () => {
+
+    document.getElementById(
+      "dialog-video"
+    ).replaceChildren();
+
+  }
+);
+
+
+/* Close when clicking outside player */
+
+dialog.addEventListener(
+  "click",
+  event => {
+
+    if (event.target === dialog) {
+
+      closeVideo();
+
+    }
+
+  }
+);
+
+
+/* Search videos */
+
+search.addEventListener(
+  "input",
+  renderLibrary
+);
+
+
+/* Filter videos */
+
+filter.addEventListener(
+  "change",
+  renderLibrary
+);
+
+
+/*
+=====================================
+INITIALISE VIDEO LIBRARY
+=====================================
+*/
+
+renderLibrary();
+
+</script>
+
+
+</body>
+
+</html>
