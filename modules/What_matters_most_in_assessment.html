@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Designing an Effective Assessment | Interactive Scenario</title>
+  <style>
+    :root {
+      --uq-purple: #51247A;
+      --uq-purple-dark: #3B185B;
+      --uq-purple-light: #F3EDF8;
+      --uq-purple-border: #D4C4E3;
+      --uq-grey: #97999B;
+      --text-main: #222222;
+      --text-muted: #555555;
+      --bg-page: #F7F7F9;
+      --bg-card: #FFFFFF;
+      --border-light: #E2E2E6;
+      --radius: 10px;
+      --shadow: 0 4px 16px rgba(81, 36, 122, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .scenario-container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border-top: 6px solid var(--uq-purple);
+    }
+
+    .scenario-header {
+      padding: 24px 28px 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .badge {
+      background: var(--uq-purple-light);
+      color: var(--uq-purple);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      color: var(--uq-purple);
+      line-height: 1.25;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 16px;
+      background: var(--border-light);
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--uq-purple);
+      transition: width 0.35s ease;
+    }
+
+    .scenario-body {
+      padding: 28px;
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+      color: var(--uq-purple-dark);
+    }
+
+    h3 {
+      margin-top: 20px;
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+      color: var(--uq-purple);
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+
+    ul.outcomes-list {
+      margin: 8px 0 18px;
+      padding-left: 22px;
+    }
+
+    ul.outcomes-list li {
+      margin-bottom: 6px;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .sub-hint {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .check-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 2px solid var(--border-light);
+      border-radius: 8px;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .check-option:hover {
+      border-color: var(--uq-purple);
+      background: var(--uq-purple-light);
+    }
+
+    .check-option.selected {
+      border-color: var(--uq-purple);
+      background: var(--uq-purple-light);
+    }
+
+    .check-option input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--uq-purple);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-option label {
+      cursor: pointer;
+      flex: 1;
+      font-size: 0.98rem;
+      line-height: 1.45;
+    }
+
+    .option-tag {
+      font-weight: 700;
+      color: var(--uq-purple);
+      margin-right: 4px;
+    }
+
+    .feedback-box {
+      background: var(--uq-purple-light);
+      border-left: 4px solid var(--uq-purple);
+      padding: 16px 18px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 14px;
+      margin-bottom: 20px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-box strong.fb-heading {
+      display: block;
+      color: var(--uq-purple);
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .feedback-list {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+
+    .feedback-list li {
+      margin-bottom: 4px;
+    }
+
+    .takeaway-box {
+      background: var(--uq-purple);
+      color: #FFFFFF;
+      padding: 20px 22px;
+      border-radius: 8px;
+      margin: 8px 0 20px;
+    }
+
+    .takeaway-box strong {
+      display: block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+
+    .takeaway-box p {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 500;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .inline-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--uq-purple);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--uq-purple-dark);
+    }
+
+    .btn-primary:disabled {
+      background: var(--uq-grey);
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--uq-purple);
+      border-color: var(--uq-purple);
+    }
+
+    .btn-secondary:hover {
+      background: var(--uq-purple-light);
+    }
+
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible,
+    .check-option input[type="checkbox"]:focus-visible {
+      outline: 3px solid var(--uq-purple);
+      outline-offset: 2px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <main class="scenario-container" id="app" aria-live="polite">
+    <header class="scenario-header">
+      <div class="meta-row">
+        <span>Screen 11 &bull; Designing an effective assessment</span>
+        <span class="badge">Duration: 3 minutes</span>
+      </div>
+      <h1>What matters most in this assessment?</h1>
+      <div class="progress-bar-wrap" aria-hidden="true">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </header>
+
+    <section class="scenario-body" id="screenContent"></section>
+  </main>
+
+  <script>
+    const interaction1Options = [
+      { id: "opt1-a", letter: "A", text: "Applying relevant concepts.", core: true },
+      { id: "opt1-b", letter: "B", text: "Analysing evidence.", core: true },
+      { id: "opt1-c", letter: "C", text: "Completing the task within a fixed time.", core: false },
+      { id: "opt1-d", letter: "D", text: "Justifying recommendations.", core: true },
+      { id: "opt1-e", letter: "E", text: "Working without access to reference materials.", core: false }
+    ];
+
+    const interaction2Options = [
+      { id: "opt2-1", text: "Provide an annotated examination exemplar." },
+      { id: "opt2-2", text: "Clarify marking criteria." },
+      { id: "opt2-3", text: "Offer practice opportunities." },
+      { id: "opt2-4", text: "Review whether time restrictions are essential." },
+      { id: "opt2-5", text: "Ensure examination materials are accessible." },
+      { id: "opt2-6", text: "Explain the examination structure in advance." }
+    ];
+
+    let currentStep = 0;
+    const state = {
+      q1Selected: new Set(),
+      q1Submitted: false,
+      q2Selected: new Set(),
+      q2Submitted: false
+    };
+
+    const screenContent = document.getElementById("screenContent");
+    const progressBar = document.getElementById("progressBar");
+
+    function updateProgress() {
+      const pct = (currentStep / 3) * 100;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    function buildInteraction1Feedback() {
+      const selectedCore = interaction1Options.filter(o => o.core && state.q1Selected.has(o.id));
+      const missedCore = interaction1Options.filter(o => o.core && !state.q1Selected.has(o.id));
+      const selectedConditions = interaction1Options.filter(o => !o.core && state.q1Selected.has(o.id));
+
+      if (state.q1Selected.size === 0) {
+        return `
+          <div class="feedback-box" role="region" aria-label="Feedback">
+            <strong class="fb-heading">Feedback</strong>
+            <p style="margin-bottom:8px;">You haven't selected any elements yet. Try ticking the ones you think align most closely with the stated learning outcomes.</p>
+            <p style="margin-bottom:0;">As a guide: applying concepts, analysing evidence and justifying recommendations directly align with the learning outcomes.</p>
+          </div>
+        `;
+      }
+
+      let html = `<div class="feedback-box" role="region" aria-label="Feedback"><strong class="fb-heading">Feedback on your selection</strong>`;
+
+      if (selectedCore.length > 0) {
+        html += `<p style="margin-bottom:4px;"><strong>Directly aligned with the learning outcomes (${selectedCore.length} of 3 selected):</strong></p>`;
+        html += `<ul class="feedback-list">${selectedCore.map(o => `<li>${o.letter}. ${o.text}</li>`).join("")}</ul>`;
+      }
+
+      if (missedCore.length > 0) {
+        html += `<p style="margin-bottom:4px;"><strong>Also central to the learning outcomes:</strong></p>`;
+        html += `<ul class="feedback-list">${missedCore.map(o => `<li>${o.letter}. ${o.text}</li>`).join("")}</ul>`;
+      }
+
+      if (selectedConditions.length > 0) {
+        html += `<p style="margin-bottom:4px;"><strong>Worth reviewing against the assessment purpose:</strong></p>`;
+        html += `<ul class="feedback-list">${selectedConditions.map(o => `<li>${o.letter}. ${o.text}</li>`).join("")}</ul>`;
+        html += `<p style="margin-bottom:0;">Time restrictions and access to materials may also be relevant, but their necessity should be considered in relation to the assessment purpose.</p>`;
+      } else {
+        html += `<p style="margin-bottom:0;">You did not select time restrictions or working without reference materials. Those conditions may still be relevant, depending on the assessment purpose.</p>`;
+      }
+
+      html += `</div>`;
+      return html;
+    }
+
+    function buildInteraction2Feedback() {
+      const selected = interaction2Options.filter(o => state.q2Selected.has(o.id));
+      const notSelected = interaction2Options.filter(o => !state.q2Selected.has(o.id));
+
+      if (selected.length === 0) {
+        return `
+          <div class="feedback-box" role="region" aria-label="Feedback">
+            <strong class="fb-heading">Feedback</strong>
+            <p style="margin-bottom:0;">Try selecting one or more approaches above. Each of these strategies can strengthen assessment accessibility and transparency depending on your context.</p>
+          </div>
+        `;
+      }
+
+      let html = `<div class="feedback-box" role="region" aria-label="Feedback"><strong class="fb-heading">Feedback on your selection</strong>`;
+      html += `<p style="margin-bottom:4px;"><strong>You selected ${selected.length} of ${interaction2Options.length} approaches:</strong></p>`;
+      html += `<ul class="feedback-list">${selected.map(o => `<li>${o.text}</li>`).join("")}</ul>`;
+
+      if (notSelected.length > 0) {
+        html += `<p style="margin-bottom:8px;">Each of the remaining ${notSelected.length} option${notSelected.length > 1 ? "s" : ""} may also strengthen accessibility and transparency depending on the task.</p>`;
+      } else {
+        html += `<p style="margin-bottom:8px;">Selecting all six reflects how multiple small adjustments can work together to improve transparency and accessibility.</p>`;
+      }
+
+      html += `<p style="margin-bottom:0;">The most appropriate decisions depend on the learning outcomes, disciplinary context, assessment security and institutional requirements.</p></div>`;
+      return html;
+    }
+
+    function renderIntro() {
+      updateProgress();
+      screenContent.innerHTML = `
+        <p>You're coordinating a second-year business course.</p>
+        <p>Students complete an examination involving analysis of a complex business case.</p>
+        <p><strong>The assessment is intended to evaluate:</strong></p>
+        <ul class="outcomes-list">
+          <li>Application of disciplinary knowledge.</li>
+          <li>Critical analysis.</li>
+          <li>Evidence-based reasoning.</li>
+          <li>Justification of recommendations.</li>
+        </ul>
+        <div class="actions-row" style="justify-content: flex-end;">
+          <button type="button" class="btn-primary" id="startBtn">Begin activity &rarr;</button>
+        </div>
+      `;
+      document.getElementById("startBtn").addEventListener("click", () => {
+        currentStep = 1;
+        renderInteraction1();
+      });
+    }
+
+    function renderInteraction1() {
+      updateProgress();
+      const optionsHtml = interaction1Options
+        .map(opt => {
+          const checked = state.q1Selected.has(opt.id);
+          return `
+            <div class="check-option ${checked ? "selected" : ""}" data-id="${opt.id}">
+              <input type="checkbox" id="${opt.id}" ${checked ? "checked" : ""} />
+              <label for="${opt.id}">
+                <span class="option-tag">${opt.letter}.</span> ${opt.text}
+              </label>
+            </div>
+          `;
+        })
+        .join("");
+
+      const feedbackHtml = state.q1Submitted ? buildInteraction1Feedback() : "";
+
+      screenContent.innerHTML = `
+        <h2>Interaction 1: Identify what matters</h2>
+        <p class="question-text">Which elements are central to the intended learning outcomes?</p>
+        <p class="sub-hint">Select all that apply, then view feedback.</p>
+        <div class="checkbox-group">${optionsHtml}</div>
+        <div class="inline-actions">
+          <button type="button" class="btn-primary" id="checkBtn1">
+            ${state.q1Submitted ? "Update & view feedback" : "View feedback"}
+          </button>
+        </div>
+        ${feedbackHtml}
+        <div class="actions-row">
+          <button type="button" class="btn-secondary" id="prevBtn1">&larr; Back</button>
+          <button type="button" class="btn-primary" id="nextBtn1" ${!state.q1Submitted ? "disabled" : ""}>
+            Next interaction &rarr;
+          </button>
+        </div>
+      `;
+
+      screenContent.querySelectorAll(".check-option").forEach(wrapper => {
+        const checkbox = wrapper.querySelector("input[type='checkbox']");
+        wrapper.addEventListener("click", (e) => {
+          if (e.target.tagName !== "INPUT" && e.target.tagName !== "LABEL") {
+            checkbox.checked = !checkbox.checked;
+          }
+          if (checkbox.checked) {
+            state.q1Selected.add(wrapper.dataset.id);
+            wrapper.classList.add("selected");
+          } else {
+            state.q1Selected.delete(wrapper.dataset.id);
+            wrapper.classList.remove("selected");
+          }
+        });
+      });
+
+      document.getElementById("checkBtn1").addEventListener("click", () => {
+        state.q1Submitted = true;
+        renderInteraction1();
+      });
+
+      document.getElementById("prevBtn1").addEventListener("click", () => {
+
+        currentStep = 0;
+        renderIntro();
+      });
+
+      document.getElementById("nextBtn1").addEventListener("click", () => {
+        currentStep = 2;
+        renderInteraction2();
+      });
+    }
+
+    function renderInteraction2() {
+      updateProgress();
+      const optionsHtml = interaction2Options
+        .map(opt => {
+          const checked = state.q2Selected.has(opt.id);
+          return `
+            <div class="check-option ${checked ? "selected" : ""}" data-id="${opt.id}">
+              <input type="checkbox" id="${opt.id}" ${checked ? "checked" : ""} />
+              <label for="${opt.id}">${opt.text}</label>
+            </div>
+          `;
+        })
+        .join("");
+
+      const feedbackHtml = state.q2Submitted ? buildInteraction2Feedback() : "";
+
+      screenContent.innerHTML = `
+        <h2>Interaction 2: Explore design possibilities</h2>
+        <p class="question-text">Which approaches could create equitable opportunities for students to demonstrate their learning?</p>
+        <p class="sub-hint">Select all that could be appropriate.</p>
+        <div class="checkbox-group">${optionsHtml}</div>
+        <div class="inline-actions">
+          <button type="button" class="btn-primary" id="checkBtn2">
+            ${state.q2Submitted ? "Update & view feedback" : "View feedback"}
+          </button>
+        </div>
+        ${feedbackHtml}
+        <div class="actions-row">
+          <button type="button" class="btn-secondary" id="prevBtn2">&larr; Back</button>
+          <button type="button" class="btn-primary" id="nextBtn2" ${!state.q2Submitted ? "disabled" : ""}>
+            View key takeaway &rarr;
+          </button>
+        </div>
+      `;
+
+      screenContent.querySelectorAll(".check-option").forEach(wrapper => {
+        const checkbox = wrapper.querySelector("input[type='checkbox']");
+        wrapper.addEventListener("click", (e) => {
+          if (e.target.tagName !== "INPUT" && e.target.tagName !== "LABEL") {
+            checkbox.checked = !checkbox.checked;
+          }
+          if (checkbox.checked) {
+            state.q2Selected.add(wrapper.dataset.id);
+            wrapper.classList.add("selected");
+          } else {
+            state.q2Selected.delete(wrapper.dataset.id);
+            wrapper.classList.remove("selected");
+          }
+        });
+      });
+
+      document.getElementById("checkBtn2").addEventListener("click", () => {
+        state.q2Submitted = true;
+        renderInteraction2();
+      });
+
+      document.getElementById("prevBtn2").addEventListener("click", () => {
+        currentStep = 1;
+        renderInteraction1();
+      });
+
+      document.getElementById("nextBtn2").addEventListener("click", () => {
+        currentStep = 3;
+        renderFinal();
+      });
+    }
+
+    function renderFinal() {
+      updateProgress();
+      screenContent.innerHTML = `
+        <div class="takeaway-box">
+          <strong>Key takeaway</strong>
+          <p>Neuroinclusive assessment begins with clarity about what students are expected to demonstrate.</p>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="btn-secondary" id="prevBtn3">&larr; Revisit Interaction 2</button>
+          <button type="button" class="btn-primary" id="restartBtn">Explore scenario again</button>
+        </div>
+      `;
+
+      document.getElementById("prevBtn3").addEventListener("click", () => {
+        currentStep = 2;
+        renderInteraction2();
+      });
+
+      document.getElementById("restartBtn").addEventListener("click", () => {
+        currentStep = 0;
+        renderIntro();
+      });
+    }
+
+    renderIntro();
+  </script>
+</body>
+</html>
