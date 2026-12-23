@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design a Collaborative Tutorial | Branching Scenario</title>
+  <style>
+    :root {
+      --uq-purple: #51247A;
+      --uq-purple-dark: #3B185B;
+      --uq-purple-light: #F3EDF8;
+      --uq-purple-border: #D4C4E3;
+      --uq-grey: #97999B;
+      --text-main: #222222;
+      --text-muted: #555555;
+      --bg-page: #F7F7F9;
+      --bg-card: #FFFFFF;
+      --border-light: #E2E2E6;
+      --radius: 10px;
+      --shadow: 0 4px 16px rgba(81, 36, 122, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .scenario-container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border-top: 6px solid var(--uq-purple);
+    }
+
+    .scenario-header {
+      padding: 24px 28px 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .badge {
+      background: var(--uq-purple-light);
+      color: var(--uq-purple);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      color: var(--uq-purple);
+      line-height: 1.25;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 16px;
+      background: var(--border-light);
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--uq-purple);
+      transition: width 0.35s ease;
+    }
+
+    .scenario-body {
+      padding: 28px;
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+      color: var(--uq-purple-dark);
+    }
+
+    h3 {
+      margin-top: 20px;
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+      color: var(--uq-purple);
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+
+    ul.outcomes-list {
+      margin: 8px 0 18px;
+      padding-left: 22px;
+    }
+
+    ul.outcomes-list li {
+      margin-bottom: 6px;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      color: var(--text-main);
+      background: #FFFFFF;
+      border: 2px solid var(--border-light);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s, transform 0.05s;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .option-btn:hover {
+      border-color: var(--uq-purple);
+      background: var(--uq-purple-light);
+    }
+
+    .option-btn:focus-visible {
+      outline: 3px solid var(--uq-purple);
+      outline-offset: 2px;
+    }
+
+    .option-btn.selected {
+      border-color: var(--uq-purple);
+      background: var(--uq-purple-light);
+      font-weight: 500;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--uq-purple);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .feedback-box {
+      background: var(--uq-purple-light);
+      border-left: 4px solid var(--uq-purple);
+      padding: 16px 18px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 8px;
+      margin-bottom: 20px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-box strong {
+      display: block;
+      color: var(--uq-purple);
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .reflection-box {
+      background: #F9F9FB;
+      border: 1px solid var(--uq-purple-border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 20px 0;
+    }
+
+    .reflection-box textarea {
+      width: 100%;
+      min-height: 90px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      border: 1px solid var(--uq-grey);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+
+    .reflection-box textarea:focus {
+      outline: 2px solid var(--uq-purple);
+      border-color: var(--uq-purple);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--uq-purple);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--uq-purple-dark);
+    }
+
+    .btn-primary:disabled {
+      background: var(--uq-grey);
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--uq-purple);
+      border-color: var(--uq-purple);
+    }
+
+    .btn-secondary:hover {
+      background: var(--uq-purple-light);
+    }
+
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible {
+      outline: 3px solid var(--uq-purple);
+      outline-offset: 2px;
+    }
+
+    .hint-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <main class="scenario-container" id="app" aria-live="polite">
+    <header class="scenario-header">
+      <div class="meta-row">
+        <span>Design a collaborative tutorial</span>
+        <span class="badge">Duration: 3 minutes</span>
+      </div>
+      <h1>How could you draw on different ways of thinking?</h1>
+      <div class="progress-bar-wrap" aria-hidden="true">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </header>
+
+    <section class="scenario-body" id="screenContent"></section>
+  </main>
+
+  <script>
+    const decisions = [
+      {
+        id: 1,
+        heading: "Decision 1: How will you begin?",
+        question: "How would you begin the activity?",
+        options: [
+          {
+            label: "A",
+            text: "Ask students to begin discussing the problem immediately.",
+            feedback: [
+              "Immediate discussion can encourage spontaneous contributions and generate ideas quickly.",
+              "However, some students may benefit from time to prepare or organise their thinking before contributing."
+            ]
+          },
+          {
+            label: "B",
+            text: "Give students two minutes to reflect individually before discussing.",
+            feedback: [
+              "Individual reflection creates an opportunity for students to organise their thinking before participating in group discussion."
+            ]
+          },
+          {
+            label: "C",
+            text: "Provide a structured prompt and invite students to organise their initial thinking.",
+            feedback: [
+              "A structured prompt provides clarity while allowing students some agency in how they approach the task."
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        heading: "Decision 2: How will groups collaborate?",
+        question: "How might you structure the group activity?",
+        options: [
+          {
+            label: "A",
+            text: "Allow groups to organise themselves without additional guidance.",
+            feedback: [
+              "Some groups may work effectively with minimal structure.",
+              "Others may benefit from clearer expectations about the purpose of the activity and how they can contribute."
+            ]
+          },
+          {
+            label: "B",
+            text: "Provide clear expectations and suggest different ways students might contribute.",
+            feedback: [
+              "Clarifying expectations and recognising different contributions can support purposeful collaboration."
+            ]
+          },
+          {
+            label: "C",
+            text: "Assign every student the same type of contribution.",
+            feedback: [
+              "Shared participation expectations may be important for particular learning outcomes.",
+              "However, requiring identical contributions is not always necessary for meaningful collaboration."
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        heading: "Decision 3: How will students share their conclusions?",
+        question: "How could groups communicate their conclusions?",
+        options: [
+          {
+            label: "A",
+            text: "Require one student from each group to present verbally.",
+            feedback: [
+              "Verbal reporting can be valuable, particularly when oral communication is an intended learning outcome.",
+              "However, consider whether it is essential for this activity."
+            ]
+          },
+          {
+            label: "B",
+            text: "Invite groups to share their conclusions verbally or in writing.",
+            feedback: [
+              "Where oral presentation is not an essential learning outcome, different reporting options can provide additional opportunities for participation."
+            ]
+          },
+          {
+            label: "C",
+            text: "Ask groups to submit a shared written summary.",
+            feedback: [
+              "A shared written response can support collaborative synthesis.",
+              "Consider whether this provides sufficient opportunities to demonstrate the intended learning outcomes."
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Step 0 = Intro, 1..3 = Decisions, 4 = Final feedback
+    let currentStep = 0;
+    const selectedChoices = {};
+    let reflectionNote = "";
+
+    const screenContent = document.getElementById("screenContent");
+    const progressBar = document.getElementById("progressBar");
+
+    function updateProgress() {
+      const pct = (currentStep / (decisions.length + 1)) * 100;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    function renderIntro() {
+      updateProgress();
+      screenContent.innerHTML = `
+        <p>You're facilitating a first-year university tutorial.</p>
+        <p>Students are analysing a complex organisational problem.</p>
+        <p><strong>The learning outcomes include:</strong></p>
+        <ul class="outcomes-list">
+          <li>Applying relevant disciplinary concepts.</li>
+          <li>Evaluating evidence.</li>
+          <li>Developing reasoned recommendations.</li>
+          <li>Collaborating with others.</li>
+        </ul>
+        <p>You want to create opportunities for different students to contribute meaningfully.</p>
+        <p><strong>Let's explore some teaching decisions.</strong></p>
+        <div class="actions-row" style="justify-content: flex-end;">
+          <button type="button" class="btn-primary" id="startBtn">Start scenario &rarr;</button>
+        </div>
+      `;
+      document.getElementById("startBtn").addEventListener("click", () => {
+        currentStep = 1;
+        renderDecision(0);
+      });
+    }
+
+    function renderDecision(index) {
+      updateProgress();
+      const decision = decisions[index];
+      const chosenIdx = selectedChoices[decision.id];
+      const hasChoice = chosenIdx !== undefined;
+
+      const optionsHtml = decision.options
+        .map((opt, i) => {
+          const isSelected = chosenIdx === i;
+          return `
+            <button
+              type="button"
+              class="option-btn ${isSelected ? "selected" : ""}"
+              data-option-index="${i}"
+              aria-pressed="${isSelected}"
+            >
+              <span class="option-letter">${opt.label}</span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      const feedbackHtml = hasChoice
+        ? `
+          <div class="feedback-box" role="region" aria-label="Feedback">
+            <strong>Consideration</strong>
+            ${decision.options[chosenIdx].feedback.map(line => `<p style="margin-bottom:8px;">${line}</p>`).join("")}
+            <p class="hint-text" style="margin-bottom:0;">Feel free to select another option to compare perspectives before continuing.</p>
+          </div>
+        `
+        : "";
+
+      const isLast = index === decisions.length - 1;
+
+      screenContent.innerHTML = `
+        <h2>${decision.heading}</h2>
+        <p class="question-text">${decision.question}</p>
+        <div class="options-group">${optionsHtml}</div>
+        ${feedbackHtml}
+        <div class="actions-row">
+          <button type="button" class="btn-secondary" id="prevBtn">&larr; Back</button>
+          <button type="button" class="btn-primary" id="nextBtn" ${!hasChoice ? "disabled" : ""}>
+            ${isLast ? "View final feedback &rarr;" : "Next decision &rarr;"}
+          </button>
+        </div>
+      `;
+
+      screenContent.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedChoices[decision.id] = Number(btn.dataset.optionIndex);
+          renderDecision(index);
+        });
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (index === 0) {
+          currentStep = 0;
+          renderIntro();
+        } else {
+          currentStep = index;
+          renderDecision(index - 1);
+        }
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (isLast) {
+          currentStep = decisions.length + 1;
+          renderFinal();
+        } else {
+          currentStep = index + 2;
+          renderDecision(index + 1);
+        }
+      });
+    }
+
+    function renderFinal() {
+      updateProgress();
+      screenContent.innerHTML = `
+        <h2>Designing participation with intention</h2>
+        <p>There is no single approach that will work for every learning activity or student.</p>
+        <p>The important consideration is how teaching decisions support the intended learning outcomes while creating meaningful opportunities for participation.</p>
+
+        <div class="reflection-box">
+          <h3 style="margin-top:0;">Final reflection</h3>
+          <label for="reflectionInput">
+            What is one idea from this scenario you could adapt to a tutorial, seminar, laboratory or workshop in your discipline?
+          </label>
+          <textarea id="reflectionInput" placeholder="Jot down your reflection here (not scored or submitted)...">${reflectionNote}</textarea>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="btn-secondary" id="backToLastBtn">&larr; Revisit Decision 3</button>
+          <button type="button" class="btn-primary" id="restartBtn">Explore scenario again</button>
+        </div>
+      `;
+
+      document.getElementById("reflectionInput").addEventListener("input", (e) => {
+        reflectionNote = e.target.value;
+      });
+
+      document.getElementById("backToLastBtn").addEventListener("click", () => {
+        currentStep = decisions.length;
+        renderDecision(decisions.length - 1);
+      });
+
+      document.getElementById("restartBtn").addEventListener("click", () => {
+        currentStep = 0;
+        renderIntro();
+      });
+    }
+
+    renderIntro();
+  </script>
+</body>
+</html>
