@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Neuroinclusive Teaching Reflection</title>
+  <style>
+    :root {
+      --uq-purple: #51247A;
+      --uq-purple-dark: #3B185B;
+      --uq-purple-light: #F3EDF8;
+      --uq-purple-border: #D4C4E3;
+      --uq-grey: #97999B;
+      --text-main: #222222;
+      --text-muted: #555555;
+      --bg-page: #F7F7F9;
+      --bg-card: #FFFFFF;
+      --border-light: #E2E2E6;
+      --radius: 10px;
+      --shadow: 0 4px 16px rgba(81, 36, 122, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .app-container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border-top: 6px solid var(--uq-purple);
+    }
+
+    .app-header {
+      padding: 24px 28px 18px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .badge {
+      background: var(--uq-purple-light);
+      color: var(--uq-purple);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.55rem;
+      color: var(--uq-purple);
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 18px;
+    }
+
+    .step-pill {
+      flex: 1 1 120px;
+      text-align: center;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background: #F9F9FB;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .step-pill:hover {
+      border-color: var(--uq-purple-border);
+      color: var(--uq-purple);
+    }
+
+    .step-pill.active {
+      background: var(--uq-purple);
+      color: #FFFFFF;
+      border-color: var(--uq-purple);
+    }
+
+    .step-pill.completed:not(.active) {
+      background: var(--uq-purple-light);
+      color: var(--uq-purple);
+      border-color: var(--uq-purple-border);
+    }
+
+    .step-pill:focus-visible {
+      outline: 3px solid var(--uq-purple);
+      outline-offset: 2px;
+    }
+
+    .app-body {
+      padding: 28px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .step-label {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--uq-purple);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.32rem;
+      color: var(--uq-purple-dark);
+      line-height: 1.3;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul.prompt-list {
+      margin: 6px 0 16px;
+      padding-left: 22px;
+    }
+
+    ul.prompt-list li {
+      margin-bottom: 5px;
+    }
+
+    .field-wrap {
+      margin-top: 20px;
+    }
+
+    .field-title {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--uq-purple);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .field-wrap label {
+      display: block;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 105px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--text-main);
+      border: 2px solid var(--border-light);
+      border-radius: 8px;
+      resize: vertical;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--uq-purple);
+    }
+
+    .field-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .example-box {
+      margin-top: 12px;
+      background: #FAF9FC;
+      border-left: 3px solid var(--uq-purple-border);
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .example-box strong {
+      color: var(--uq-purple-dark);
+    }
+
+    .summary-card {
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--uq-purple);
+      border-radius: 0 8px 8px 0;
+      background: #FAF9FC;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .summary-card h3 {
+      margin: 0 0 4px;
+      font-size: 0.98rem;
+      color: var(--uq-purple);
+    }
+
+    .summary-card .summary-prompt {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-style: italic;
+    }
+
+    .summary-card .summary-text {
+      margin: 0;
+      white-space: pre-wrap;
+      color: var(--text-main);
+      font-size: 0.96rem;
+    }
+
+    .summary-empty {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .reminder-box {
+      background: var(--uq-purple-light);
+      border: 1px solid var(--uq-purple-border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 20px 0 10px;
+      font-size: 0.95rem;
+    }
+
+    .reminder-box strong {
+      color: var(--uq-purple);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .right-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--uq-purple);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--uq-purple-dark);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--uq-purple);
+      border-color: var(--uq-purple);
+    }
+
+    .btn-secondary:hover {
+      background: var(--uq-purple-light);
+    }
+
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible {
+      outline: 3px solid var(--uq-purple);
+      outline-offset: 2px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container" id="app" aria-live="polite">
+    <header class="app-header">
+      <div class="meta-row">
+        <span>Documentation Tool</span>
+        <span class="badge" id="stepCounter">Step 1 of 4</span>
+      </div>
+      <h1>My Neuroinclusive Teaching Reflection</h1>
+      <p class="subtitle">Building on what works</p>
+      <nav class="stepper" aria-label="Reflection steps" id="stepper"></nav>
+    </header>
+
+    <section class="app-body" id="screenContent"></section>
+  </main>
+
+  <script>
+    const MAX_CHARS = 500;
+
+    const steps = [
+      {
+        id: "recognise",
+        shortTitle: "1. Recognise",
+        stepLabel: "1. Recognise",
+        heading: "What are you already doing well?",
+        text: [
+          "Many university educators already use practices that support different ways of learning and contributing.",
+          "Think about a course or learning activity you currently teach.",
+          "You might already:"
+        ],
+        bullets: [
+          "Provide clear instructions and expectations.",
+          "Share learning materials before class.",
+          "Allow time for preparation or reflection.",
+          "Encourage different perspectives.",
+          "Create opportunities for varied contributions."
+        ],
+        fieldTitle: "My existing practice",
+        prompt: "What do you already do that supports different ways of learning and contributing?",
+        example: "I provide tutorial questions in advance so students have an opportunity to prepare their ideas before class."
+      },
+      {
+        id: "consider",
+        shortTitle: "2. Consider",
+        stepLabel: "2. Consider",
+        heading: "How could you build on this practice?",
+        text: [
+          "Small refinements to existing teaching approaches can create additional opportunities for students.",
+          "Think about how you might strengthen the practice you identified.",
+          "For example:"
+        ],
+        bullets: [
+          "Could you provide more structured instructions?",
+          "Could students benefit from additional reflection time?",
+          "Could you encourage different ways of contributing?",
+          "Could you make the purpose of an activity clearer?"
+        ],
+        fieldTitle: "An opportunity to strengthen my practice",
+        prompt: "How could you build on this practice to create additional opportunities for students?",
+        example: "I could introduce two minutes of individual reflection before students begin discussing the tutorial questions."
+      },
+      {
+        id: "act",
+        shortTitle: "3. Act",
+        stepLabel: "3. Act",
+        heading: "What's one small change you could try?",
+        text: [
+          "Neuroinclusive teaching doesn't require you to redesign everything.",
+          "Consider one practical change you could introduce into your teaching.",
+          "Choose something achievable that builds on your existing practice."
+        ],
+        bullets: [],
+        fieldTitle: "My next step",
+        prompt: "What's one small change you could try?",
+        example: "In my next tutorial, I'll provide two minutes for individual reflection before group discussion."
+      }
+    ];
+
+    const totalSteps = steps.length + 1; // 3 standard pages + 1 export page
+    let currentIndex = 0;
+
+    const responses = {
+      recognise: "",
+      consider: "",
+      act: ""
+    };
+
+    const stepperEl = document.getElementById("stepper");
+    const stepCounterEl = document.getElementById("stepCounter");
+    const screenContentEl = document.getElementById("screenContent");
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function renderStepper() {
+      const pills = steps.map((s, idx) => {
+        const isActive = idx === currentIndex;
+        const hasText = responses[s.id].trim().length > 0;
+        return `
+          <button
+            type="button"
+            class="step-pill ${isActive ? "active" : ""} ${hasText ? "completed" : ""}"
+            data-step="${idx}"
+            aria-current="${isActive ? "step" : "false"}"
+          >
+            ${s.shortTitle}
+          </button>
+        `;
+      });
+
+      const isExportActive = currentIndex === steps.length;
+      pills.push(`
+        <button
+          type="button"
+          class="step-pill ${isExportActive ? "active" : ""}"
+          data-step="${steps.length}"
+          aria-current="${isExportActive ? "step" : "false"}"
+        >
+          4. Download
+        </button>
+      `);
+
+      stepperEl.innerHTML = pills.join("");
+
+      stepperEl.querySelectorAll(".step-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentIndex = Number(btn.dataset.step);
+          render();
+        });
+      });
+
+      stepCounterEl.textContent = `Step ${currentIndex + 1} of ${totalSteps}`;
+    }
+
+    function renderStandardStep(index) {
+      const step = steps[index];
+      const textHtml = step.text.map(p => `<p>${p}</p>`).join("");
+      const bulletsHtml = step.bullets.length > 0
+        ? `<ul class="prompt-list">${step.bullets.map(b => `<li>${b}</li>`).join("")}</ul>`
+        : "";
+
+      const isFirst = index === 0;
+      const isLastStandard = index === steps.length - 1;
+      const currentVal = responses[step.id];
+
+      screenContentEl.innerHTML = `
+        <span class="step-label">${step.stepLabel}</span>
+        <h2>${step.heading}</h2>
+        ${textHtml}
+        ${bulletsHtml}
+
+        <div class="field-wrap">
+          <span class="field-title">${step.fieldTitle}</span>
+          <label for="stepTextarea">${step.prompt}</label>
+          <textarea
+            id="stepTextarea"
+            rows="3"
+            maxlength="${MAX_CHARS}"
+            placeholder="Write your response here..."
+          >${escapeHtml(currentVal)}</textarea>
+          <div class="field-meta">
+            <span>Saved automatically as you move between steps (optional).</span>
+            <span id="charCount">${currentVal.length} / ${MAX_CHARS} characters</span>
+          </div>
+          <div class="example-box">
+            <strong>Example response:</strong> "${step.example}"
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="btn-secondary" id="prevBtn" ${isFirst ? 'style="visibility:hidden;"' : ""}>
+            &larr; Previous
+          </button>
+          <button type="button" class="btn-primary" id="nextBtn">
+            ${isLastStandard ? "Review &amp; download &rarr;" : "Next step &rarr;"}
+          </button>
+        </div>
+      `;
+
+      const textarea = document.getElementById("stepTextarea");
+      const charCount = document.getElementById("charCount");
+
+      textarea.addEventListener("input", () => {
+        responses[step.id] = textarea.value;
+        charCount.textContent = `${textarea.value.length} / ${MAX_CHARS} characters`;
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (currentIndex > 0) {
+          currentIndex -= 1;
+          render();
+        }
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        currentIndex += 1;
+        render();
+      });
+    }
+
+    function renderExportStep() {
+      const summaryHtml = steps.map(step => {
+        const val = responses[step.id].trim();
+        return `
+          <div class="summary-card">
+            <h3>${step.stepLabel}: ${step.fieldTitle}</h3>
+            <div class="summary-prompt">${step.prompt}</div>
+            <p class="summary-text ${val ? "" : "summary-empty"}">
+              ${val ? escapeHtml(val) : "No response entered yet."}
+            </p>
+          </div>
+        `;
+      }).join("");
+
+      screenContentEl.innerHTML = `
+        <span class="step-label">4. Download your reflection</span>
+        <h2>Your next step towards neuroinclusive teaching</h2>
+        <p>You've identified something you already do well, considered how you could strengthen it, and planned one small change.</p>
+        <p>Download your reflection as a reminder of the action you'd like to take.</p>
+
+        ${summaryHtml}
+
+        <div class="reminder-box">
+          <strong>Remember:</strong> You don't need to change everything. Start by building on something you already do well.
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="btn-secondary" id="prevBtn">&larr; Back to Step 3</button>
+          <div class="right-actions">
+            <button type="button" class="btn-secondary" id="resetBtn">Start over</button>
+            <button type="button" class="btn-primary" id="downloadBtn">Download Word document (.doc)</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        currentIndex = steps.length - 1;
+        render();
+      });
+
+      document.getElementById("downloadBtn").addEventListener("click", downloadWordDocument);
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        if (confirm("Clear all entered responses and start over?")) {
+          Object.keys(responses).forEach(key => { responses[key] = ""; });
+          currentIndex = 0;
+          render();
+        }
+      });
+    }
+
+    function downloadWordDocument() {
+      const dateStr = new Date().toLocaleDateString("en-AU", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+
+      const sectionsHtml = steps.map(step => {
+        const val = responses[step.id].trim();
+        const formatted = val
+          ? escapeHtml(val).replace(/\n/g, "<br/>")
+          : "<em>No response entered.</em>";
+        return `
+          <h2>${step.stepLabel}: ${step.fieldTitle}</h2>
+          <p class="prompt"><em>${step.prompt}</em></p>
+          <div class="response-box">${formatted}</div>
+        `;
+      }).join("");
+
+      const wordHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>My Neuroinclusive Teaching Reflection</title>
+          <style>
+            body { font-family: Calibri, Arial, sans-serif; color: #222222; line-height: 1.5; }
+            h1 { color: #51247A; font-size: 20pt; margin-bottom: 2pt; }
+            .subtitle { color: #3B185B; font-size: 12pt; margin-top: 0; margin-bottom: 4pt; }
+            .meta { color: #555555; font-size: 9.5pt; margin-bottom: 16pt; }
+            h2 { color: #51247A; font-size: 13pt; margin-top: 16pt; margin-bottom: 4pt; border-bottom: 1px solid #D4C4E3; padding-bottom: 2pt; }
+            .prompt { color: #555555; font-size: 10pt; margin-top: 2pt; margin-bottom: 6pt; }
+            .response-box { background-color: #FAF9FC; border-left: 4px solid #51247A; padding: 8pt 12pt; margin-bottom: 12pt; font-size: 10.5pt; }
+            .reminder { background-color: #F3EDF8; border: 1px solid #D4C4E3; padding: 10pt 12pt; margin-top: 18pt; font-size: 10pt; }
+          </style>
+        </head>
+        <body>
+          <h1>My Neuroinclusive Teaching Reflection</h1>
+          <p class="subtitle">Building on what works</p>
+          <p class="meta">Created on ${dateStr}</p>
+          ${sectionsHtml}
+          <div class="reminder">
+            <strong>Remember:</strong> You don't need to change everything. Start by building on something you already do well.
+          </div>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(["\ufeff", wordHtml], { type: "application/msword" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "My-Neuroinclusive-Teaching-Reflection.doc";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function render() {
+      renderStepper();
+      if (currentIndex < steps.length) {
+        renderStandardStep(currentIndex);
+      } else {
+        renderExportStep();
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
